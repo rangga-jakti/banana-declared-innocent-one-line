@@ -14,14 +14,20 @@ LINE = (
 )
 
 
+def check_line(line: str) -> str:
+    """Return the line unchanged if it fits the 1 to 200 character gate."""
+    if not 1 <= len(line) <= 200 or not line.strip():
+        raise ValueError("line must be 1 to 200 characters, not only space")
+    return line
+
+
 def main() -> None:
-    if not 1 <= len(LINE) <= 200:
-        raise ValueError("line must be 1 to 200 characters")
+    line = check_line(LINE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
-    print(LINE)
+        f.write(line + "\n")
+    print(line)
 
 
 if __name__ == "__main__":
